@@ -2,7 +2,10 @@ import axios from "axios";
 import { store } from "../redux/store.js";
 import { setAuthUser, setToken } from "../redux/authSlice.js";
 
-const BASEURI = "http://localhost:8000/api/v1/";
+let BASEURI = import.meta.env.VITE_BASEURI || "http://localhost:8000/api/v1/";
+if (!BASEURI.startsWith("http")) BASEURI = `https://${BASEURI}`;
+if (!BASEURI.endsWith("/")) BASEURI = `${BASEURI}/`;
+if (!BASEURI.includes("/api/v1/")) BASEURI = `${BASEURI}api/v1/`;
 
 const apiClient = axios.create({
   baseURL: BASEURI,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Contact, Mail, Pen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -31,7 +31,10 @@ function Profile() {
         <div className="flex flex-col sm:flex-row sm:justify-between relative z-10">
           <div className="flex items-center gap-6 mb-4 sm:mb-0">
             <Avatar className="w-24 h-24 sm:w-28 sm:h-28 border-4 border-slate-700 shadow-xl bg-slate-900">
-              <AvatarImage src={authUser?.profile?.profilePhoto} />
+              <AvatarImage src={authUser?.profile?.profilePhoto || undefined} alt={authUser?.fullname || "Profile"} />
+              <AvatarFallback className="bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-bold text-3xl">
+                {(authUser?.fullname || "U").trim().charAt(0).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
 
             <div>

@@ -2,7 +2,11 @@ import { useState } from "react";
 import axios from "axios";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
-const NEWSLETTER_API = "http://localhost:8000/api/v1/newsletter";
+let NEWSLETTER_BASE = import.meta.env.VITE_BASEURI || "http://localhost:8000/api/v1/";
+if (!NEWSLETTER_BASE.startsWith("http")) NEWSLETTER_BASE = `https://${NEWSLETTER_BASE}`;
+if (!NEWSLETTER_BASE.endsWith("/")) NEWSLETTER_BASE = `${NEWSLETTER_BASE}/`;
+if (!NEWSLETTER_BASE.includes("/api/v1/")) NEWSLETTER_BASE = `${NEWSLETTER_BASE}api/v1/`;
+const NEWSLETTER_API = `${NEWSLETTER_BASE}newsletter`;
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState("");

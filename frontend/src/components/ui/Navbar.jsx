@@ -131,7 +131,7 @@ export const Navbar = () => {
                 <PopoverTrigger>
                   <Avatar className="cursor-pointer border-2 border-transparent hover:border-teal-500 transition-colors">
                     <AvatarImage
-                      src={authUser?.profile?.profilePhoto || "/images/default-avatar.png"}
+                      src={authUser?.profile?.profilePhoto || undefined}
                       alt="User Avatar"
                     />
                     <AvatarFallback className="bg-slate-800 text-teal-400 font-bold border border-slate-700">
@@ -143,7 +143,7 @@ export const Navbar = () => {
                   <div className="flex items-center gap-4 p-5 bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-700">
                     <Avatar className="w-12 h-12">
                       <AvatarImage
-                        src={authUser?.profile?.profilePhoto || "/images/default-avatar.png"}
+                        src={authUser?.profile?.profilePhoto || undefined}
                         alt="User Avatar"
                       />
                       <AvatarFallback className="bg-slate-700 text-white font-bold border border-slate-600">

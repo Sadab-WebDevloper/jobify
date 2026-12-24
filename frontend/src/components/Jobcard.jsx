@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { Bookmark } from "lucide-react";
@@ -82,10 +82,13 @@ function Jobcard({ job }) {
           <div className="p-1 rounded-xl bg-slate-900 border border-slate-700 shadow-sm group-hover:border-teal-500/30 transition-colors">
             <Avatar className="w-14 h-14 rounded-lg bg-slate-800">
               <AvatarImage
-                src={job?.company?.logo || "default-logo.png"}
-                alt="Company Logo"
+                src={job?.company?.logo || undefined}
+                alt={job?.company?.name || "Company Logo"}
                 className="object-contain"
               />
+              <AvatarFallback className="bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-bold text-lg rounded-lg">
+                {(job?.company?.name || "J").trim().charAt(0).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
           </div>
           <div className="text-center md:text-left flex-1">

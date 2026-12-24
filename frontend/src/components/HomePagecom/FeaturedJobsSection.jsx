@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const dummyJobs = [
   {
@@ -49,6 +50,12 @@ const FeaturedJobsSection = () => {
             onClick={() => job._id ? navigate(`/jobs/jobDetails/${job._id}`) : null}
             className={`bg-white rounded-lg shadow-lg p-6 transition ${job._id ? 'cursor-pointer hover:shadow-xl' : 'hover:shadow-xl'}`}
           >
+            <Avatar className="w-14 h-14 rounded-lg bg-slate-100 mb-4">
+              <AvatarImage src={job.company?.logo || undefined} alt={job.company?.name || job.company || "Company"} className="object-contain" />
+              <AvatarFallback className="bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-bold text-lg rounded-lg">
+                {String(job.company?.name || job.company || "J").trim().charAt(0).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
             <h3 className="text-xl font-semibold mb-2">{job.title}</h3>
             <p className="text-gray-600">{job.company?.name || job.company}</p>
             <p className="text-gray-500">{job.location}</p>

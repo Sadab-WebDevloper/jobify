@@ -7,10 +7,9 @@ const HeroSection = () => {
     <div 
       className="relative py-28 px-6 md:px-12 overflow-hidden bg-slate-950"
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(2, 6, 23, 0.98)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2850&q=80')`,
+        backgroundImage: `linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(2, 6, 23, 0.98)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2850&q=80'), linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #020617 100%)`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
       }}
     >
       {/* Subtle Background Glows */}
